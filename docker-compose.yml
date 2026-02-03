@@ -1,0 +1,33 @@
+services:
+  booking-db:
+    image: postgres:latest
+    container_name: booking-db-container
+    restart: always
+    ports:
+      - "5437:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Postgresql1995!
+      POSTGRES_DB: bookitBooking
+    networks:
+      - auth-network
+  app:
+    build: .
+    container_name: booking-app-container
+    ports:
+      - "5054:5054"
+    environment:
+      - DB_HOST=booking-db
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=Postgresql1995!
+      - DB_NAME=bookitBooking
+    depends_on:
+      - booking-db
+    restart: always
+    networks:
+      - auth-network
+
+networks:
+  auth-network:
+    external: true
